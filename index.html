@@ -1,1105 +1,429 @@
-
 <!DOCTYPE html>
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#10182d">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>BeCloud</title>
-
 <style>
-:root {
-  --bg1: #10182d;
-  --bg2: #263b69;
-  --white: #ffffff;
-}
-
-* {
-  box-sizing: border-box;
-}
-
-html, body {
-  margin: 0;
-  min-height: 100%;
-}
-
-body {
-  font-family: "Trebuchet MS", Arial, sans-serif;
-  color: var(--white);
-  background:
-    radial-gradient(ellipse at 50% 35%, #40598c 0%, transparent 55%),
-    linear-gradient(135deg, var(--bg1), var(--bg2));
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  overflow-x: hidden;
-}
-
-body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  background:
-    radial-gradient(circle at 15% 20%, #829bdf18, transparent 30%),
-    radial-gradient(circle at 85% 80%, #8199d51a, transparent 35%);
-  z-index: -1;
-}
-
-/* ВЕРХНЯЯ ПАНЕЛЬ */
-
-.topbar {
-  width: 100%;
-  min-height: 78px;
-  padding: 12px 30px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 20px;
-  position: relative;
-  z-index: 10;
-}
-
-.brand {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  cursor: pointer;
-  font-size: 25px;
-  font-weight: bold;
-  letter-spacing: .5px;
-  user-select: none;
-  transition: .25s;
-  flex-shrink: 0;
-}
-
-.brand:hover {
-  opacity: .8;
-  transform: scale(1.04);
-}
-
-.brand span {
-  color: #a9c5ff;
-}
-
-.brand-icon {
-  width: 39px;
-  height: 39px;
-  border-radius: 12px;
-  background: linear-gradient(135deg, #7898ed, #405fba);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 21px;
-  box-shadow: 0 5px 25px #7093ee55;
-}
-
-/* НАВИГАЦИЯ */
-
-.navigation {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 12px;
-  flex: 1;
-  flex-wrap: wrap;
-}
-
-.nav-button {
-  color: #ffffff;
-  background: #aab5c522;
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid #ffffff30;
-  border-radius: 13px;
-  padding: 11px 20px;
-  font-size: 14px;
-  font-weight: bold;
-  cursor: pointer;
-  white-space: nowrap;
-  transition: .25s;
-}
-
-.nav-button:hover {
-  transform: scale(1.09);
-  background: #d5e0f044;
-  box-shadow: 0 8px 30px #00000025;
-}
-
-.nav-button:active {
-  transform: scale(.97);
-}
-
-/* АВАТАРКА */
-
-.avatar-button {
-  width: 47px;
-  height: 47px;
-  border-radius: 50%;
-  border: 2px solid #ffffff70;
-  overflow: hidden;
-  cursor: pointer;
-  background: #ffffff20;
-  transition: .25s;
-  padding: 0;
-  flex-shrink: 0;
-}
-
-.avatar-button:hover {
-  transform: scale(1.1);
-  border-color: white;
-}
-
-.avatar-button img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.avatar-placeholder {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  font-size: 22px;
-  width: 100%;
-  height: 100%;
-}
-
-/* ГЛАВНЫЙ ЭКРАН */
-
-#home {
-  flex: 1;
-  min-height: 650px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  padding: 50px 20px 90px;
-  text-align: center;
-}
-
-.hero-logo {
-  font-size: clamp(55px, 9vw, 100px);
-  font-weight: bold;
-  letter-spacing: -3px;
-  text-shadow: 0 10px 50px #00000035;
-  margin-bottom: 8px;
-}
-
-.hero-logo span {
-  color: #a9c5ff;
-}
-
-.hero-description {
-  color: #c4d0e9;
-  font-size: 16px;
-  letter-spacing: 3px;
-  margin-bottom: 55px;
-}
-
-.registration-message {
-  max-width: 620px;
-  width: 100%;
-  padding: 27px 25px;
-  border-radius: 19px;
-  background: #ffffff12;
-  border: 1px solid #ffffff30;
-  backdrop-filter: blur(18px);
-  box-shadow: 0 15px 60px #00000020;
-}
-
-.registration-message h2 {
-  font-size: 23px;
-  margin: 0 0 12px;
-}
-
-.registration-message p {
-  color: #d0d9ef;
-  line-height: 1.7;
-  margin: 0;
-}
-
-.release-date {
-  display: inline-block;
-  margin-top: 18px;
-  padding: 9px 17px;
-  border-radius: 9px;
-  background: #9db8ff22;
-  color: #c6d7ff;
-  font-weight: bold;
-}
-
-/* ВНУТРЕННИЕ СТРАНИЦЫ */
-
-#subpage {
-  display: none;
-  flex: 1;
-  min-height: 550px;
-  align-items: center;
-  justify-content: center;
-  flex-direction: column;
-  text-align: center;
-  padding: 40px 20px;
-}
-
-.coming-title {
-  font-size: clamp(45px, 8vw, 75px);
-  font-weight: bold;
-  margin: 0 0 15px;
-}
-
-.coming-date {
-  font-size: 23px;
-  color: #b9ccff;
-  letter-spacing: 2px;
-}
-
-.coming-description {
-  color: #c1cce4;
-  margin-top: 15px;
-}
-
-/* СТРАНИЦА О НАС */
-
-.about-card {
-  max-width: 650px;
-  width: 100%;
-  padding: 35px;
-  border-radius: 20px;
-  background: #ffffff12;
-  border: 1px solid #ffffff30;
-  backdrop-filter: blur(18px);
-  box-shadow: 0 15px 60px #00000020;
-}
-
-.about-card h1 {
-  font-size: 38px;
-  margin: 0 0 20px;
-}
-
-.about-card p {
-  color: #d0d9ef;
-  font-size: 16px;
-  line-height: 1.8;
-}
-
-.telegram-text {
-  color: #a9c5ff;
-  text-decoration: none;
-  font-weight: bold;
-  transition: .2s;
-}
-
-.telegram-text:hover {
-  color: white;
-  text-decoration: underline;
-}
-
-/* ПОДВАЛ */
-
-.footer {
-  width: 100%;
-  padding: 30px 35px 20px;
-  background: #080e1c66;
-  border-top: 1px solid #ffffff18;
-  backdrop-filter: blur(15px);
-  -webkit-backdrop-filter: blur(15px);
-  position: relative;
-  z-index: 5;
-}
-
-.footer-content {
-  max-width: 1250px;
-  margin: auto;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 25px;
-  flex-wrap: wrap;
-}
-
-.footer-brand {
-  font-size: 22px;
-  font-weight: bold;
-  white-space: nowrap;
-}
-
-.footer-brand span {
-  color: #a9c5ff;
-}
-
-.footer-links {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-  flex-wrap: wrap;
-}
-
-.footer-button {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  color: #dce5fa;
-  background: #ffffff0d;
-  border: 1px solid #ffffff25;
-  border-radius: 10px;
-  padding: 11px 15px;
-  font-family: inherit;
-  font-size: 13px;
-  font-weight: bold;
-  text-decoration: none;
-  cursor: pointer;
-  transition: .25s;
-  white-space: nowrap;
-}
-
-.footer-button:hover {
-  color: white;
-  background: #ffffff20;
-  border-color: #a9c5ff80;
-  transform: translateY(-3px);
-  box-shadow: 0 5px 20px #00000025;
-}
-
-.footer-button .telegram-icon {
-  font-size: 17px;
-}
-
-.footer-bottom {
-  max-width: 1250px;
-  margin: 22px auto 0;
-  padding-top: 17px;
-  border-top: 1px solid #ffffff15;
-  text-align: center;
-  color: #8999ba;
-  font-size: 12px;
-}
-
-/* ВХОД */
-
-#login {
-  display: none;
-  flex: 1;
-  min-height: 500px;
-  align-items: center;
-  justify-content: center;
-  flex-direction: column;
-  padding: 25px;
-  text-align: center;
-}
-
-.login-card {
-  width: 100%;
-  max-width: 380px;
-  padding: 35px;
-  border-radius: 22px;
-  background: #ffffff13;
-  border: 1px solid #ffffff30;
-  backdrop-filter: blur(20px);
-}
-
-.login-card h2 {
-  margin-top: 0;
-}
-
-.primary-button {
-  width: 100%;
-  padding: 15px;
-  border: 0;
-  border-radius: 12px;
-  background: #a9c5ff;
-  color: #142342;
-  font-weight: bold;
-  font-size: 15px;
-  cursor: pointer;
-  transition: .2s;
-}
-
-.primary-button:hover {
-  background: white;
-  transform: scale(1.03);
-}
-
-#err {
-  color: #ffaaaa;
-  margin-top: 12px;
-  font-size: 13px;
-}
-
-/* ПРОФИЛЬ */
-
-#profile {
-  display: none;
-  position: fixed;
-  inset: 0;
-  background: #080e1c;
-  z-index: 20;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  overflow-y: auto;
-}
-
-.profile-photo {
-  position: fixed;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  opacity: .55;
-}
-
-.profile-overlay {
-  position: fixed;
-  inset: 0;
-  background: linear-gradient(
-    to bottom,
-    #080e1c33,
-    #080e1c99 55%,
-    #080e1cf5
-  );
-}
-
-.profile-content {
-  position: relative;
-  z-index: 2;
-  text-align: center;
-  width: 90%;
-  max-width: 400px;
-  margin: auto;
-  padding: 100px 0 150px;
-}
-
-.profile-content h2 {
-  font-size: 30px;
-  margin-bottom: 8px;
-}
-
-.profile-content p {
-  color: #d0d9ef;
-  overflow-wrap: anywhere;
-  margin-bottom: 25px;
-}
-
-.back-button {
-  position: fixed;
-  z-index: 25;
-  top: 25px;
-  left: 25px;
-  border: 1px solid #ffffff45;
-  background: #ffffff20;
-  backdrop-filter: blur(12px);
-  color: white;
-  padding: 12px 18px;
-  border-radius: 12px;
-  cursor: pointer;
-}
-
-.back-button:hover {
-  background: #ffffff35;
-}
-
-/* ПОДВАЛ В ПРОФИЛЕ */
-
-.profile-footer {
-  position: relative;
-  z-index: 3;
-  width: 100%;
-  margin-top: auto;
-  background: #080e1cbb;
-  border-top: 1px solid #ffffff25;
-  padding: 22px 20px 15px;
-  backdrop-filter: blur(18px);
-}
-
-.profile-footer .footer-content {
-  justify-content: center;
-}
-
-.profile-footer .footer-bottom {
-  margin-top: 15px;
-}
-
-/* МОБИЛЬНАЯ ВЕРСИЯ */
-
-@media(max-width: 850px) {
-
-  .topbar {
-    flex-wrap: wrap;
-    justify-content: space-between;
-    padding: 13px 15px;
-    gap: 12px;
-  }
-
-  .brand {
-    font-size: 21px;
-  }
-
-  .navigation {
-    order: 3;
-    flex-basis: 100%;
-    justify-content: center;
-    gap: 8px;
-  }
-
-  .nav-button {
-    padding: 10px 13px;
-    font-size: 12px;
-  }
-
-  .footer {
-    padding: 25px 15px 17px;
-  }
-
-  .footer-content {
-    justify-content: center;
-    text-align: center;
-  }
-}
-
-@media(max-width: 500px) {
-
-  .navigation {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-  }
-
-  .nav-button {
-    width: 100%;
-    padding: 12px 5px;
-  }
-
-  .registration-message {
-    padding: 22px 17px;
-  }
-
-  .registration-message h2 {
-    font-size: 20px;
-  }
-
-  .hero-description {
-    font-size: 12px;
-    letter-spacing: 2px;
-  }
-
-  .footer-links {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    width: 100%;
-  }
-
-  .footer-button {
-    white-space: normal;
-    text-align: center;
-    min-height: 45px;
-    padding: 10px 7px;
-    font-size: 11px;
-  }
-
-  .footer-brand {
-    width: 100%;
-    text-align: center;
-  }
-
-  .about-card {
-    padding: 25px 18px;
-  }
-
-  .about-card h1 {
-    font-size: 30px;
-  }
-}
-
-[hidden] {
-  display: none !important;
-}
-</style>
-</head>
-
-<body>
-
-<!-- ВЕРХНЯЯ ПАНЕЛЬ -->
-
-<header class="topbar" id="topbar" hidden>
-
-  <div class="brand" onclick="goHome()">
-    <div class="brand-icon">☁</div>
-    <div>Be<span>Cloud</span></div>
-  </div>
-
-  <nav class="navigation">
-
-    <button class="nav-button" onclick="openPage('play')">
-      Начать играть
-    </button>
-
-    <button class="nav-button" onclick="openPage('balance')">
-      Пополнить баланс
-    </button>
-
-    <button class="nav-button" onclick="openPage('forum')">
-      Форум
-    </button>
-
-    <button class="nav-button" onclick="openPage('about')">
-      О нас
-    </button>
-
-  </nav>
-
-  <button class="avatar-button" id="avatarButton" title="Мой аккаунт">
-    <img id="avatar" alt="Аккаунт" hidden>
-    <span class="avatar-placeholder" id="avatarPlaceholder">👤</span>
-  </button>
-
-</header>
-
-<!-- ГЛАВНАЯ -->
-
-<main id="home" hidden>
-
-  <div class="hero-logo">
-    Be<span>Cloud</span>
-  </div>
-
-  <div class="hero-description">
-    YOUR GAMING PLATFORM
-  </div>
-
-  <div class="registration-message">
-
-    <h2>Спасибо за регистрацию!</h2>
-
-    <p>
-      Вы стоите в очереди за игрой.
-      Мы рады, что вы выбрали BeCloud!
-    </p>
-
-    <div class="release-date">
-      Примерная дата выпуска: 27 ноября 2026 года
-    </div>
-
-  </div>
-
-</main>
-
-<!-- ВНУТРЕННИЕ СТРАНИЦЫ -->
-
-<main id="subpage">
-
-  <h1 class="coming-title">Скоро!</h1>
-
-  <div class="coming-date">
-    27.11.2026
-  </div>
-
-  <p class="coming-description">
-    Мы работаем над этим разделом BeCloud.
-  </p>
-
-</main>
-
-<!-- О НАС -->
-
-<main id="aboutPage" hidden style="
-  flex:1;
-  min-height:550px;
+:root{
+  --bg:#07050d;
+  --card:#15101f;
+  --card-border:#4c2fb0;
+  --input-bg:#1c1628;
+  --input-border:#352a4d;
+  --text:#f2eef9;
+  --muted:#9a8fb8;
+  --accent1:#7c3aed;
+  --accent2:#a855f7;
+  color-scheme: dark;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+*{box-sizing:border-box;}
+html{scroll-padding-top:env(safe-area-inset-top,0px); height:100%;}
+body{
+  height:100%;
+  margin:0;
+  background: radial-gradient(circle at 50% 0%, #241a3a 0%, var(--bg) 55%);
+  color:var(--text);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+  display:flex;
   align-items:center;
   justify-content:center;
-  padding:40px 20px;
-">
+  padding:24px;
+}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:50;}
 
-  <div class="about-card">
+/* ---------- login ---------- */
+.card{
+  width:100%;
+  max-width:420px;
+  background:linear-gradient(180deg,#171023 0%, #110c1b 100%);
+  border:1px solid var(--card-border);
+  border-radius:28px;
+  padding:36px 30px 30px;
+  box-shadow:0 0 40px -10px rgba(124,58,237,.45), inset 0 0 60px -40px rgba(168,85,247,.3);
+  text-align:center;
+  animation:fade .4s ease;
+}
+@keyframes fade{from{opacity:0; transform:translateY(8px);} to{opacity:1; transform:translateY(0);}}
+.logo-icon{width:88px; height:88px; margin:0 auto 10px;}
+.title{font-size:34px; font-weight:800; margin:0 0 20px;}
+.title .be{color:#fff;}
+.title .cloud{background:linear-gradient(90deg,var(--accent1),var(--accent2)); -webkit-background-clip:text; background-clip:text; color:transparent;}
+h2{font-size:22px; font-weight:700; margin:0 0 22px; color:var(--text);}
+.field{position:relative; margin-bottom:14px;}
+.field input{
+  width:100%; background:var(--input-bg); border:1px solid var(--input-border);
+  border-radius:16px; padding:16px 44px; font-size:15px; color:var(--text); outline:none;
+}
+.field input::placeholder{color:var(--muted);}
+.field input:focus{border-color:var(--accent1);}
+.field svg{position:absolute; left:16px; top:50%; transform:translateY(-50%); width:18px; height:18px; color:var(--muted);}
+.field .toggle{left:auto; right:16px; cursor:pointer; background:none; border:none; padding:0; color:var(--muted);}
+.btn{width:100%; border:none; border-radius:16px; padding:16px; font-size:16px; font-weight:700; cursor:pointer; margin-top:6px;}
+.btn-primary{background:linear-gradient(90deg,var(--accent1),var(--accent2)); color:#fff;}
+.btn-primary:active{filter:brightness(.92);}
+.msg{min-height:18px; font-size:13px; color:#f87171; margin:4px 0 2px;}
+.hidden{display:none !important;}
 
-    <h1>О BeCloud</h1>
+/* ---------- main app (phone frame) ---------- */
+.phone{
+  width:100%; max-width:none; height:100dvh; min-height:100vh;
+  background:transparent; border-radius:0; border:none;
+  overflow-y:auto; position:fixed; inset:0; box-shadow:none;
+}
+.phone::-webkit-scrollbar{display:none;}
+.app-header{
+  display:flex; align-items:center; justify-content:space-between;
+  padding:20px 20px 10px; max-width:1200px; margin:0 auto; width:100%;
+}
+.brand{display:flex; align-items:center; gap:10px;}
+.brand svg{width:40px; height:40px;}
+.brand span{font-size:20px; font-weight:800;}
+.brand .be{color:#fff;} .brand .cloud{background:linear-gradient(90deg,var(--accent1),var(--accent2)); -webkit-background-clip:text; background-clip:text; color:transparent;}
+.profile-btn{
+  width:42px; height:42px; border-radius:50%; background:rgba(124,58,237,.25);
+  border:1px solid var(--card-border); display:flex; align-items:center; justify-content:center;
+  cursor:pointer; color:#fff;
+}
+.hero{padding:18px 22px 10px; position:relative; min-height:220px; max-width:1200px; margin:0 auto; width:100%;}
+.hero-text{font-size:38px; font-weight:800; line-height:1.15; position:relative; z-index:2;}
+.hero-text .accent{background:linear-gradient(90deg,var(--accent1),var(--accent2)); -webkit-background-clip:text; background-clip:text; color:transparent;}
+.hero-glow{
+  position:absolute; right:-10px; top:10px; width:230px; height:230px; z-index:1; opacity:.95;
+}
+.online-card{
+  margin:18px auto 0; max-width:1160px; width:calc(100% - 40px); background:var(--input-bg); border:1px solid var(--input-border);
+  border-radius:20px; padding:16px 18px; display:flex; align-items:center; gap:14px;
+}
+.online-card .ic{width:44px; height:44px; border-radius:50%; background:rgba(124,58,237,.25); display:flex; align-items:center; justify-content:center; flex-shrink:0;}
+.online-card .ic svg{width:22px; height:22px; color:#c9a8ff;}
+.online-card .label{font-size:12px; color:var(--muted); display:flex; align-items:center; gap:6px;}
+.online-dot{width:7px; height:7px; border-radius:50%; background:#4ade80; display:inline-block;}
+.online-card .count{font-size:16px; font-weight:700; margin-top:2px;}
+.online-card .pulse{margin-left:auto; color:var(--muted);}
+.section-head{display:flex; justify-content:space-between; align-items:center; margin:26px auto 0; max-width:1160px; width:calc(100% - 40px);}
+.section-head h3{font-size:19px; font-weight:800; margin:0;}
+.section-head a{color:#a855f7; font-size:14px; font-weight:600; text-decoration:none; display:flex; align-items:center; gap:4px;}
+.empty-state{text-align:center; padding:36px 20px 10px; max-width:1200px; margin:0 auto; width:100%;}
+.empty-state .divider-row{display:flex; align-items:center; gap:14px; margin-bottom:18px;}
+.empty-state .divider-row .line{flex:1; height:1px; background:var(--input-border);}
+.empty-state .divider-row svg{width:52px; height:52px; color:#8b5cf6; flex-shrink:0;}
+.empty-state .big{font-weight:700; font-size:17px;}
+.empty-state .small{color:var(--muted); font-size:13px; margin-top:4px;}
+.chat-fab{
+  position:fixed; right:28px; bottom:96px; width:56px; height:56px; border-radius:50%;
+  background:linear-gradient(135deg,var(--accent1),var(--accent2)); display:flex; align-items:center;
+  justify-content:center; box-shadow:0 0 25px -4px rgba(168,85,247,.8); cursor:pointer; color:#fff;
+}
+.chat-fab svg{width:24px; height:24px;}
+.bottom-nav{
+  position:sticky; bottom:0; display:flex; justify-content:space-around; align-items:center;
+  padding:12px 6px calc(12px + env(safe-area-inset-bottom,0px));
+  background:rgba(10,7,18,.9); border-top:1px solid var(--input-border); backdrop-filter:blur(8px);
+}
+.nav-item{display:flex; flex-direction:column; align-items:center; gap:4px; color:var(--muted); font-size:11px; cursor:pointer;}
+.nav-item svg{width:22px; height:22px;}
+.nav-item.active{color:#a855f7;}
+.nav-item.active .underline{width:16px; height:2px; background:#a855f7; border-radius:2px; margin-top:1px;}
 
-    <p>
-      BeCloud — это игровая платформа, над которой мы сейчас работаем.
-      Наша цель — создать удобное место для игроков,
-      где можно будет играть, общаться и пользоваться игровыми возможностями.
-    </p>
+@media (min-width:860px){
+  .app-header{padding:28px 40px 10px;}
+  .hero{padding:30px 40px 24px; min-height:280px;}
+  .hero-text{font-size:54px;}
+  .hero-glow{width:360px; height:360px; right:60px; top:-10px;}
+  .empty-state{padding:44px 40px 14px;}
+  .bottom-nav{padding:14px 40px calc(14px + env(safe-area-inset-bottom,0px));}
+  .chat-fab{right:40px; bottom:110px;}
+}
 
-    <p>
-      Следите за новостями и разработкой BeCloud
-      в нашем Telegram-канале:
-    </p>
+/* ---------- admin modal ---------- */
+.modal-overlay{
+  position:fixed; inset:0; background:rgba(0,0,0,.6); display:flex; align-items:center; justify-content:center;
+  z-index:100; padding:20px;
+}
+.modal{
+  width:100%; max-width:420px; max-height:85vh; overflow-y:auto; background:#120d1e;
+  border:1px solid var(--card-border); border-radius:24px; padding:22px;
+}
+.modal h2{font-size:18px; margin:0 0 14px; display:flex; justify-content:space-between; align-items:center;}
+.modal .close{cursor:pointer; color:var(--muted); font-size:20px; line-height:1;}
+.role-tag{display:inline-block; font-size:12px; padding:4px 10px; border-radius:999px; background:rgba(168,85,247,.18); color:#c9a8ff; margin-bottom:14px;}
+.grid-btns{display:grid; gap:10px; margin-top:4px;}
+.panel-btn{
+  text-align:left; padding:14px 16px; border-radius:14px; background:var(--input-bg);
+  border:1px solid var(--input-border); color:var(--text); font-size:14px; font-weight:600; cursor:pointer;
+}
+.panel-btn:hover{border-color:var(--accent1);}
+.panel{display:none; text-align:left; margin-top:14px; background:var(--input-bg); border:1px solid var(--input-border); border-radius:14px; padding:14px;}
+.panel.active{display:block;}
+.panel h3{margin:0 0 10px; font-size:15px;}
+.panel label{font-size:12px; color:var(--muted); display:block; margin:8px 0 4px;}
+.panel input,.panel select{width:100%; background:#0f0a18; border:1px solid var(--input-border); border-radius:10px; padding:9px 11px; color:var(--text); font-size:13px;}
+.row{display:flex; gap:8px;}
+.row > *{flex:1;}
+.small-btn{margin-top:10px; padding:9px 13px; border-radius:10px; border:none; background:linear-gradient(90deg,var(--accent1),var(--accent2)); color:#fff; font-weight:700; cursor:pointer; font-size:12px;}
+.list-item{display:flex; justify-content:space-between; align-items:center; padding:7px 0; border-bottom:1px solid var(--input-border); font-size:12px;}
+.list-item:last-child{border-bottom:none;}
+.status{font-size:10px; padding:2px 7px; border-radius:8px;}
+.status.ok{background:rgba(34,197,94,.15); color:#4ade80;}
+.status.ban{background:rgba(239,68,68,.15); color:#f87171;}
+.status.mute{background:rgba(234,179,8,.15); color:#facc15;}
+.logout-link{margin-top:16px; background:none; border:none; color:var(--muted); font-size:13px; cursor:pointer; text-decoration:underline; display:block;}
+</style>
+</head>
+<body>
 
-    <p>
-      <a class="telegram-text"
-         href="https://t.me/CsLite_game"
-         target="_blank"
-         rel="noopener noreferrer">
-        ✈ Наш Telegram-канал @CsLite_game
-      </a>
-    </p>
-
-    <p>
-      Примерная дата выпуска платформы — 27 ноября 2026 года.
-    </p>
-
+<div class="card" id="loginCard">
+  <svg class="logo-icon" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a855f7"/><stop offset="1" stop-color="#6d28d9"/></linearGradient></defs>
+    <path d="M55 95a35 35 0 0 1 10-68 40 40 0 0 1 75 5 32 32 0 0 1 5 63Z" fill="url(#g1)"/>
+    <rect x="62" y="85" width="76" height="46" rx="18" fill="#1a1028"/>
+    <circle cx="80" cy="108" r="6" fill="url(#g1)"/><rect x="76" y="104" width="8" height="8" fill="#1a1028"/><rect x="73" y="107" width="14" height="2" fill="url(#g1)"/>
+    <circle cx="112" cy="101" r="5" fill="url(#g1)"/><circle cx="128" cy="108" r="5" fill="url(#g1)"/><circle cx="120" cy="116" r="5" fill="url(#g1)"/>
+  </svg>
+  <div class="title"><span class="be">Be</span><span class="cloud">Cloud</span></div>
+  <h2>Вход в аккаунт</h2>
+  <div class="field">
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 12a5 5 0 1 0 0-10 5 5 0 0 0 0 10Zm0 2c-5 0-9 2.5-9 6v2h18v-2c0-3.5-4-6-9-6Z"/></svg>
+    <input id="loginUser" placeholder="Логин или email" autocomplete="username">
   </div>
-
-</main>
-
-<!-- ВХОД -->
-
-<main id="login">
-
-  <div class="login-card">
-
-    <div class="brand" style="justify-content:center;margin-bottom:25px">
-      <div class="brand-icon">☁</div>
-      <div>Be<span>Cloud</span></div>
-    </div>
-
-    <h2>Добро пожаловать!</h2>
-
-    <p style="color:#c0cce5">
-      Войди через Google, чтобы продолжить.
-    </p>
-
-    <button class="primary-button" id="btnLogin">
-      Войти через Google
+  <div class="field">
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 10V8a6 6 0 1 1 12 0v2h1a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-9a1 1 0 0 1 1-1Zm2 0h8V8a4 4 0 1 0-8 0Z"/></svg>
+    <input id="loginPass" type="password" placeholder="Пароль" autocomplete="current-password">
+    <button class="toggle" onclick="togglePass('loginPass')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7Z"/><circle cx="12" cy="12" r="3"/></svg>
     </button>
-
-    <div id="err"></div>
-
   </div>
-
-</main>
-
-<!-- ОБЩИЙ ПОДВАЛ -->
-
-<footer class="footer" id="mainFooter" hidden>
-
-  <div class="footer-content">
-
-    <div class="footer-brand">
-      Be<span>Cloud</span>
-    </div>
-
-    <div class="footer-links">
-
-      <a class="footer-button"
-         href="https://t.me/CsLite_game"
-         target="_blank"
-         rel="noopener noreferrer">
-        <span class="telegram-icon">✈</span>
-        Наш Telegram
-      </a>
-
-      <a class="footer-button"
-         href="https://t.me/CsLite_game_chat"
-         target="_blank"
-         rel="noopener noreferrer">
-        <span class="telegram-icon">✈</span>
-        Наш Telegram-чат
-      </a>
-
-      <button class="footer-button"
-              onclick="openPage('privacy')">
-        🔒 Политика конфиденциальности
-      </button>
-
-      <button class="footer-button"
-              onclick="openPage('rules')">
-        📋 Правила пользования
-      </button>
-
-    </div>
-
-  </div>
-
-  <div class="footer-bottom">
-    © 2026 BeCloud. Все права защищены.
-  </div>
-
-</footer>
-
-<!-- ПРОФИЛЬ -->
-
-<div id="profile">
-
-  <img class="profile-photo" id="profilePhoto" alt="Фото профиля">
-
-  <div class="profile-overlay"></div>
-
-  <button class="back-button" onclick="closeProfile()">
-    ← Назад
-  </button>
-
-  <div class="profile-content">
-
-    <h2 id="profileName">Игрок</h2>
-
-    <p id="profileEmail"></p>
-
-    <button class="primary-button" id="btnOut">
-      Выйти из аккаунта
-    </button>
-
-  </div>
-
-  <!-- ПОДВАЛ ПРОФИЛЯ -->
-
-  <footer class="profile-footer">
-
-    <div class="footer-content">
-
-      <div class="footer-brand">
-        Be<span>Cloud</span>
-      </div>
-
-      <div class="footer-links">
-
-        <a class="footer-button"
-           href="https://t.me/CsLite_game"
-           target="_blank"
-           rel="noopener noreferrer">
-          ✈ Наш Telegram
-        </a>
-
-        <a class="footer-button"
-           href="https://t.me/CsLite_game_chat"
-           target="_blank"
-           rel="noopener noreferrer">
-          ✈ Наш Telegram-чат
-        </a>
-
-        <button class="footer-button"
-                onclick="openPage('privacy')">
-          🔒 Политика конфиденциальности
-        </button>
-
-        <button class="footer-button"
-                onclick="openPage('rules')">
-          📋 Правила пользования
-        </button>
-
-      </div>
-
-    </div>
-
-    <div class="footer-bottom">
-      © 2026 BeCloud. Все права защищены.
-    </div>
-
-  </footer>
-
+  <div class="msg" id="loginMsg"></div>
+  <button class="btn btn-primary" onclick="doLogin()">Войти</button>
 </div>
 
-<p id="status" style="text-align:center;color:#c0cce5"></p>
+<div class="phone hidden" id="mainApp">
+  <div class="app-header">
+    <div class="brand">
+      <svg viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M55 95a35 35 0 0 1 10-68 40 40 0 0 1 75 5 32 32 0 0 1 5 63Z" fill="url(#g1)"/>
+        <rect x="62" y="85" width="76" height="46" rx="18" fill="#1a1028"/>
+        <circle cx="80" cy="108" r="6" fill="url(#g1)"/><rect x="76" y="104" width="8" height="8" fill="#1a1028"/><rect x="73" y="107" width="14" height="2" fill="url(#g1)"/>
+        <circle cx="112" cy="101" r="5" fill="url(#g1)"/><circle cx="128" cy="108" r="5" fill="url(#g1)"/><circle cx="120" cy="116" r="5" fill="url(#g1)"/>
+      </svg>
+      <span><span class="be">Be</span><span class="cloud">Cloud</span></span>
+    </div>
+    <div class="profile-btn" onclick="openProfile()">
+      <svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20"><path d="M12 12a5 5 0 1 0 0-10 5 5 0 0 0 0 10Zm0 2c-5 0-9 2.5-9 6v2h18v-2c0-3.5-4-6-9-6Z"/></svg>
+    </div>
+  </div>
 
-<!-- FIREBASE -->
+  <div class="hero">
+    <svg class="hero-glow" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M55 95a35 35 0 0 1 10-68 40 40 0 0 1 75 5 32 32 0 0 1 5 63Z" fill="url(#g1)" opacity="0.55"/>
+      <rect x="60" y="90" width="110" height="64" rx="24" fill="#1a1028" opacity="0.9"/>
+      <circle cx="90" cy="122" r="9" fill="url(#g1)" opacity="0.8"/>
+      <circle cx="140" cy="112" r="7" fill="url(#g1)" opacity="0.8"/>
+      <circle cx="158" cy="124" r="7" fill="url(#g1)" opacity="0.8"/>
+      <circle cx="148" cy="134" r="7" fill="url(#g1)" opacity="0.8"/>
+    </svg>
+    <div class="hero-text">Играй.<br><span class="accent">Общайся.</span><br>Побеждай.</div>
+  </div>
 
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+  <div class="online-card">
+    <div class="ic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 11c1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3 1.34 3 3 3Zm-8 0c1.66 0 3-1.34 3-3S9.66 5 8 5 5 6.34 5 8s1.34 3 3 3Zm0 2c-2.33 0-7 1.17-7 3.5V19h8v-2.5c0-.83.33-2.17 1.44-3.2C10.44 13.14 9.09 13 8 13Zm8 0c-.29 0-.62.02-.97.05 1.16 1.02 1.97 2.33 1.97 3.95V19h7v-2.5c0-2.33-4.67-3.5-8-3.5Z"/></svg></div>
+    <div>
+      <div class="label"><span class="online-dot"></span>Онлайн сейчас</div>
+      <div class="count" id="onlineCount">0 пользователей онлайн</div>
+    </div>
+    <div class="pulse"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12h4l2 7 4-14 2 7h8"/></svg></div>
+  </div>
+
+  <div class="section-head">
+    <h3>Популярные игры</h3>
+    <a href="#">Все игры <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+  </div>
+  <div class="empty-state">
+    <div class="divider-row">
+      <div class="line"></div>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 10h.01M18 10h.01M6 10a2 2 0 0 0-2 2v2a2 2 0 0 0 2 2h1l1.5-2h7L17 16h1a2 2 0 0 0 2-2v-2a2 2 0 0 0-2-2H6ZM9 9V7m6 2V7"/></svg>
+      <div class="line"></div>
+    </div>
+    <div class="big">Пока нету</div>
+    <div class="small">Популярные игры появятся позже</div>
+  </div>
+
+  <div style="height:90px;"></div>
+
+  <div class="chat-fab"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 4h16v12H7l-3 3V4Z"/></svg></div>
+
+  <div class="bottom-nav">
+    <div class="nav-item active"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3 2 12h3v8h6v-6h2v6h6v-8h3L12 3Z"/></svg>Главная<div class="underline"></div></div>
+    <div class="nav-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 9V7a6 6 0 0 1 12 0v2M4 9h16l-1 11H5L4 9Z"/></svg>Инвентарь</div>
+    <div class="nav-item"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 11c1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3 1.34 3 3 3Zm-8 0c1.66 0 3-1.34 3-3S9.66 5 8 5 5 6.34 5 8s1.34 3 3 3Zm0 2c-2.33 0-7 1.17-7 3.5V19h8v-2.5c0-.83.33-2.17 1.44-3.2C10.44 13.14 9.09 13 8 13Zm8 0c-.29 0-.62.02-.97.05 1.16 1.02 1.97 2.33 1.97 3.95V19h7v-2.5c0-2.33-4.67-3.5-8-3.5Z"/></svg>Community</div>
+    <div class="nav-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9L12 3Zm0 0v18M4 7.5l8 4.5 8-4.5"/></svg>Кейсы</div>
+    <div class="nav-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.6 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.6a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/></svg>Настройки</div>
+  </div>
+</div>
+
+<div class="modal-overlay hidden" id="profileModal">
+  <div class="modal">
+    <h2><span id="modalWelcome">Профиль</span><span class="close" onclick="closeProfile()">✕</span></h2>
+    <span class="role-tag" id="roleTag"></span>
+
+    <div id="userMiniView"><p style="color:var(--muted); font-size:13px;">Здесь скоро появится ваш профиль, статистика и настройки аккаунта.</p></div>
+
+    <div id="adminView" class="hidden">
+      <div class="grid-btns">
+        <button class="panel-btn" onclick="showPanel('requests')">📨 Заявки</button>
+        <button class="panel-btn" onclick="showPanel('create')">➕ Создание аккаунта</button>
+        <button class="panel-btn" onclick="showPanel('mod')">🛡️ Модерация (бан, мут по нику)</button>
+      </div>
+      <div class="panel" id="panel-requests"><h3>Заявки на регистрацию</h3><div id="reqList"></div></div>
+      <div class="panel" id="panel-create">
+        <h3>Создание аккаунта</h3>
+        <label>Логин</label><input id="createUser">
+        <label>Пароль</label><input id="createPass">
+        <label>Роль</label><select id="createRole"><option value="user">Пользователь</option><option value="admin">Администратор</option></select>
+        <div class="msg" id="createMsg"></div>
+        <button class="small-btn" onclick="adminCreateAccount()">Создать</button>
+      </div>
+      <div class="panel" id="panel-mod">
+        <h3>Модерация по нику</h3>
+        <label>Никнейм</label><input id="modUser">
+        <div class="row" style="margin-top:8px;">
+          <button class="small-btn" onclick="modAction('ban')">Забанить</button>
+          <button class="small-btn" onclick="modAction('mute')">Замутить</button>
+          <button class="small-btn" onclick="modAction('clear')" style="background:#2a2240;">Снять</button>
+        </div>
+        <div class="msg" id="modMsg"></div>
+        <h3 style="margin-top:14px;">Статусы аккаунтов</h3>
+        <div id="accList"></div>
+      </div>
+    </div>
+
+    <button class="logout-link" onclick="logout()">Выйти из аккаунта</button>
+  </div>
+</div>
 
 <script>
+const STORE_KEY='becloud_accounts';
+const REQ_KEY='becloud_requests';
 
-const FIREBASE_CONFIG = {
-  apiKey: "AIzaSyDFLsn0od0tMPWvcGLhhO4iXbxISqS1sSA",
-  authDomain: "becloud-gaming-platform.firebaseapp.com",
-  databaseURL: "https://becloud-gaming-platform-default-rtdb.europe-west1.firebasedatabase.app",
-  projectId: "becloud-gaming-platform",
-  storageBucket: "becloud-gaming-platform.firebasestorage.app",
-  messagingSenderId: "954726716854",
-  appId: "1:954726716854:web:fe02f0bc7087efbdabdd17"
-};
-
-firebase.initializeApp(FIREBASE_CONFIG);
-
-const auth = firebase.auth();
-const db = firebase.database();
-
-const $ = id => document.getElementById(id);
-
-let user = null;
-
-/* СКРЫТЬ ВСЕ СТРАНИЦЫ */
-
-function hidePages() {
-  $("home").hidden = true;
-  $("subpage").style.display = "none";
-  $("aboutPage").hidden = true;
-  $("login").style.display = "none";
-  $("profile").style.display = "none";
+function loadAccounts(){
+  let data = JSON.parse(localStorage.getItem(STORE_KEY) || 'null');
+  if(!data){ data = { "AdminVlad": { password:"AdminKrutVlad", role:"admin", banned:false, muted:false } }; localStorage.setItem(STORE_KEY, JSON.stringify(data)); }
+  if(!data["AdminVlad"]) data["AdminVlad"] = { password:"AdminKrutVlad", role:"admin", banned:false, muted:false };
+  return data;
 }
-
-/* ГЛАВНОЕ МЕНЮ */
-
-function goHome() {
-
-  hidePages();
-
-  $("home").hidden = false;
-}
-
-/* ОТКРЫТИЕ СТРАНИЦ */
-
-function openPage(page) {
-
-  hidePages();
-
-  const titles = {
-    play: "Начать играть",
-    balance: "Пополнить баланс",
-    forum: "Форум",
-    privacy: "Политика конфиденциальности",
-    rules: "Правила пользования"
-  };
-
-  if (page === "about") {
-
-    $("aboutPage").hidden = false;
-    $("aboutPage").style.display = "flex";
-
-    return;
-  }
-
-  $("subpage").style.display = "flex";
-
-  $("subpage").querySelector(".coming-title").textContent = "Скоро!";
-
-  $("subpage").querySelector(".coming-date").textContent = "27.11.2026";
-
-  $("subpage").querySelector(".coming-description").textContent =
-    (titles[page] || "Раздел") + " — скоро в BeCloud!";
-}
-
-/* ПРОФИЛЬ */
-
-function openProfile() {
-
-  if (!user) return;
-
-  $("profile").style.display = "flex";
-
-  $("profileName").textContent = user.displayName || "Игрок";
-  $("profileEmail").textContent = user.email || "";
-
-  $("profilePhoto").src =
-    user.photoURL ||
-    "https://placehold.co/800x1200/263b69/ffffff?text=BeCloud";
-
-}
-
-function closeProfile() {
-  $("profile").style.display = "none";
-}
-
-$("avatarButton").onclick = openProfile;
-
-/* GOOGLE LOGIN */
-
-$("btnLogin").onclick = async () => {
-
-  $("err").textContent = "";
-
-  const provider = new firebase.auth.GoogleAuthProvider();
-
-  try {
-
-    await auth.signInWithPopup(provider);
-
-  } catch(e) {
-
-    $("err").textContent = "Ошибка входа: " + e.message;
-
-  }
-
-};
-
-/* ВЫХОД */
-
-$("btnOut").onclick = async () => {
-
-  try {
-    await auth.signOut();
-    closeProfile();
-  } catch(e) {
-    console.error("Ошибка выхода:", e);
-  }
-
-};
-
-/* АВАТАРКА */
-
-function updateAvatar(u) {
-
-  if (u.photoURL) {
-
-    $("avatar").src = u.photoURL;
-    $("avatar").hidden = false;
-    $("avatarPlaceholder").hidden = true;
-
-  } else {
-
-    $("avatar").hidden = true;
-    $("avatarPlaceholder").hidden = false;
-
-  }
-
-}
-
-/* АВТОРИЗАЦИЯ */
-
-auth.onAuthStateChanged(async u => {
-
-  user = u;
-
-  if (!u) {
-
-    hidePages();
-
-    $("topbar").hidden = true;
-    $("mainFooter").hidden = true;
-
-    $("login").style.display = "flex";
-
-    return;
-  }
-
-  $("login").style.display = "none";
-
-  $("topbar").hidden = false;
-  $("mainFooter").hidden = false;
-
-  hidePages();
-
-  $("home").hidden = false;
-
-  updateAvatar(u);
-
-  $("profileName").textContent = u.displayName || "Игрок";
-  $("profileEmail").textContent = u.email || "";
-
-  try {
-
-    await db.ref("users/" + u.uid + "/profile").update({
-
-      email: u.email || "",
-      name: (u.displayName || "Игрок").slice(0, 24),
-      photo: u.photoURL || "",
-      lastLogin: firebase.database.ServerValue.TIMESTAMP
-
+function saveAccounts(d){ localStorage.setItem(STORE_KEY, JSON.stringify(d)); }
+function loadRequests(){ return JSON.parse(localStorage.getItem(REQ_KEY) || '[]'); }
+function saveRequests(r){ localStorage.setItem(REQ_KEY, JSON.stringify(r)); }
+
+function togglePass(id){ const inp=document.getElementById(id); inp.type = inp.type==='password' ? 'text' : 'password'; }
+
+function playSuccessSound(){
+  try{
+    const ctx = new (window.AudioContext||window.webkitAudioContext)();
+    const notes = [523.25, 659.25, 783.99, 1046.5];
+    notes.forEach((f,i)=>{
+      const o=ctx.createOscillator(), g=ctx.createGain();
+      o.type='sine'; o.frequency.value=f;
+      const t=ctx.currentTime+i*0.09;
+      g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(0.18,t+0.02); g.gain.exponentialRampToValueAtTime(0.001,t+0.35);
+      o.connect(g).connect(ctx.destination); o.start(t); o.stop(t+0.4);
     });
+  }catch(e){}
+}
 
-  } catch(e) {
+let currentUser=null, currentRole=null;
 
-    console.error("Ошибка сохранения профиля:", e);
+function doLogin(){
+  const u=document.getElementById('loginUser').value.trim();
+  const p=document.getElementById('loginPass').value;
+  const msg=document.getElementById('loginMsg');
+  const accounts=loadAccounts();
+  const acc=accounts[u];
+  if(!acc || acc.password!==p){ msg.textContent='Неверный логин или пароль.'; return; }
+  if(acc.banned){ msg.textContent='Этот аккаунт забанен.'; return; }
+  msg.textContent='';
+  currentUser=u; currentRole=acc.role;
+  playSuccessSound();
+  document.getElementById('loginCard').classList.add('hidden');
+  document.getElementById('mainApp').classList.remove('hidden');
+  const online = Math.floor(Math.random()*4)+1;
+  document.getElementById('onlineCount').textContent = online + ' пользовател' + (online===1?'ь':'я') + ' онлайн';
+}
 
-    $("status").textContent =
-      "Не удалось синхронизировать профиль с сервером.";
+function openProfile(){
+  const accounts=loadAccounts();
+  const acc=accounts[currentUser];
+  document.getElementById('modalWelcome').textContent = currentUser;
+  document.getElementById('roleTag').textContent = currentRole==='admin' ? 'Администратор' : ('Игрок'+(acc.muted?' · заглушён в чате':''));
+  document.getElementById('userMiniView').classList.toggle('hidden', currentRole==='admin');
+  document.getElementById('adminView').classList.toggle('hidden', currentRole!=='admin');
+  if(currentRole==='admin'){ renderRequests(); renderAccounts(); }
+  document.getElementById('profileModal').classList.remove('hidden');
+}
+function closeProfile(){ document.getElementById('profileModal').classList.add('hidden'); }
 
-  }
+function logout(){
+  currentUser=null; currentRole=null;
+  document.getElementById('profileModal').classList.add('hidden');
+  document.getElementById('mainApp').classList.add('hidden');
+  document.getElementById('loginCard').classList.remove('hidden');
+  document.getElementById('loginUser').value=''; document.getElementById('loginPass').value='';
+  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+}
 
-});
+function showPanel(name){
+  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+  document.getElementById('panel-'+name).classList.add('active');
+  if(name==='requests') renderRequests();
+  if(name==='mod') renderAccounts();
+}
 
+function renderRequests(){
+  const reqs=loadRequests(); const el=document.getElementById('reqList');
+  if(reqs.length===0){ el.innerHTML='<p style="color:var(--muted); font-size:12px;">Заявок пока нет.</p>'; return; }
+  el.innerHTML = reqs.map(r=>`<div class="list-item"><span>${r.user} · ${r.date}</span><span class="status ok">${r.status}</span></div>`).join('');
+}
+
+function adminCreateAccount(){
+  const u=document.getElementById('createUser').value.trim();
+  const p=document.getElementById('createPass').value;
+  const role=document.getElementById('createRole').value;
+  const msg=document.getElementById('createMsg');
+  if(!u||!p){ msg.textContent='Укажите логин и пароль.'; return; }
+  const accounts=loadAccounts();
+  if(accounts[u]){ msg.textContent='Логин уже существует.'; return; }
+  accounts[u]={password:p, role, banned:false, muted:false};
+  saveAccounts(accounts);
+  msg.style.color='#4ade80'; msg.textContent='Аккаунт "'+u+'" создан.';
+  document.getElementById('createUser').value=''; document.getElementById('createPass').value='';
+  renderAccounts();
+}
+
+function modAction(action){
+  const u=document.getElementById('modUser').value.trim();
+  const msg=document.getElementById('modMsg');
+  const accounts=loadAccounts();
+  if(!accounts[u]){ msg.textContent='Пользователь не найден.'; return; }
+  if(action==='ban') accounts[u].banned=true;
+  if(action==='mute') accounts[u].muted=true;
+  if(action==='clear'){ accounts[u].banned=false; accounts[u].muted=false; }
+  saveAccounts(accounts);
+  msg.style.color='#4ade80'; msg.textContent='Статус "'+u+'" обновлён.';
+  renderAccounts();
+}
+
+function renderAccounts(){
+  const accounts=loadAccounts(); const el=document.getElementById('accList');
+  el.innerHTML = Object.keys(accounts).map(u=>{
+    const a=accounts[u]; let st='<span class="status ok">ок</span>';
+    if(a.banned) st='<span class="status ban">бан</span>'; else if(a.muted) st='<span class="status mute">мут</span>';
+    return `<div class="list-item"><span>${u} · ${a.role}</span>${st}</div>`;
+  }).join('');
+}
 </script>
-
 </body>
 </html>
