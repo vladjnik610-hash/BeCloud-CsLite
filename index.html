@@ -309,13 +309,38 @@ h2{font-size:22px; font-weight:700; margin:0 0 22px; color:var(--text);}
 const STORE_KEY='becloud_accounts';
 const REQ_KEY='becloud_requests';
 
-function loadAccounts(){
-  let data = JSON.parse(localStorage.getItem(STORE_KEY) || 'null');
-  if(!data){ data = { "AdminVlad": { password:"AdminKrutVlad", role:"admin", banned:false, muted:false } }; localStorage.setItem(STORE_KEY, JSON.stringify(data)); }
-  if(!data["AdminVlad"]) data["AdminVlad"] = { password:"AdminKrutVlad", role:"admin", banned:false, muted:false };
+// ВСТАВЬ СЮДА адрес своей Firebase Realtime Database (без слэша в конце), например:
+// https://becloud-12345-default-rtdb.firebaseio.com
+const FB_URL = 'https://YOUR-PROJECT-default-rtdb.firebaseio.com';
+
+const MAIN_ADMIN = { password:"AdminKrutVlad", role:"admin", banned:false, muted:false };
+const BAD_KEY_CHARS = /[.$#\[\]\/]/;
+
+async function fbRequest(method, path, body){
+  const res = await fetch(FB_URL + path + '.json', {
+    method,
+    headers: body !== undefined ? {'Content-Type':'application/json'} : undefined,
+    body: body !== undefined ? JSON.stringify(body) : undefined
+  });
+  if(!res.ok) throw new Error('Firebase: ' + res.status);
+  return res.json();
+}
+
+// Все аккаунты берутся из Firebase (/accounts). Главный админ всегда есть.
+async function loadAccounts(){
+  let data = {};
+  try{
+    data = (await fbRequest('GET', '/accounts')) || {};
+    localStorage.setItem(STORE_KEY, JSON.stringify(data)); // кэш на случай офлайна
+  }catch(e){
+    data = JSON.parse(localStorage.getItem(STORE_KEY) || '{}');
+  }
+  if(!data["AdminVlad"]) data["AdminVlad"] = { ...MAIN_ADMIN };
   return data;
 }
-function saveAccounts(d){ localStorage.setItem(STORE_KEY, JSON.stringify(d)); }
+async function saveAccount(login, acc){
+  await fbRequest('PUT', '/accounts/' + encodeURIComponent(login), acc);
+}
 function loadRequests(){ return JSON.parse(localStorage.getItem(REQ_KEY) || '[]'); }
 function saveRequests(r){ localStorage.setItem(REQ_KEY, JSON.stringify(r)); }
 
@@ -337,11 +362,12 @@ function playSuccessSound(){
 
 let currentUser=null, currentRole=null;
 
-function doLogin(){
+async function doLogin(){
   const u=document.getElementById('loginUser').value.trim();
   const p=document.getElementById('loginPass').value;
   const msg=document.getElementById('loginMsg');
-  const accounts=loadAccounts();
+  msg.textContent='Проверка...';
+  const accounts=await loadAccounts();
   const acc=accounts[u];
   if(!acc || acc.password!==p){ msg.textContent='Неверный логин или пароль.'; return; }
   if(acc.banned){ msg.textContent='Этот аккаунт забанен.'; return; }
@@ -354,8 +380,8 @@ function doLogin(){
   document.getElementById('onlineCount').textContent = online + ' пользовател' + (online===1?'ь':'я') + ' онлайн';
 }
 
-function openProfile(){
-  const accounts=loadAccounts();
+async function openProfile(){
+  const accounts=await loadAccounts();
   const acc=accounts[currentUser];
   document.getElementById('modalWelcome').textContent = currentUser;
   document.getElementById('roleTag').textContent = currentRole==='admin' ? 'Администратор' : ('Игрок'+(acc.muted?' · заглушён в чате':''));
@@ -388,36 +414,47 @@ function renderRequests(){
   el.innerHTML = reqs.map(r=>`<div class="list-item"><span>${r.user} · ${r.date}</span><span class="status ok">${r.status}</span></div>`).join('');
 }
 
-function adminCreateAccount(){
+async function adminCreateAccount(){
   const u=document.getElementById('createUser').value.trim();
   const p=document.getElementById('createPass').value;
   const role=document.getElementById('createRole').value;
   const msg=document.getElementById('createMsg');
+  msg.style.color='#f87171';
   if(!u||!p){ msg.textContent='Укажите логин и пароль.'; return; }
-  const accounts=loadAccounts();
-  if(accounts[u]){ msg.textContent='Логин уже существует.'; return; }
-  accounts[u]={password:p, role, banned:false, muted:false};
-  saveAccounts(accounts);
-  msg.style.color='#4ade80'; msg.textContent='Аккаунт "'+u+'" создан.';
-  document.getElementById('createUser').value=''; document.getElementById('createPass').value='';
-  renderAccounts();
+  if(BAD_KEY_CHARS.test(u)){ msg.textContent='В логине нельзя использовать . $ # [ ] /'; return; }
+  msg.textContent='Создание...';
+  try{
+    const accounts=await loadAccounts();
+    if(accounts[u]){ msg.textContent='Логин уже существует.'; return; }
+    await saveAccount(u, {password:p, role, banned:false, muted:false, createdAt:Date.now(), createdBy:currentUser});
+    msg.style.color='#4ade80'; msg.textContent='Аккаунт "'+u+'" создан в Firebase.';
+    document.getElementById('createUser').value=''; document.getElementById('createPass').value='';
+    renderAccounts();
+  }catch(e){
+    msg.textContent='Не удалось сохранить в Firebase. Проверь адрес базы и правила доступа.';
+  }
 }
 
-function modAction(action){
+async function modAction(action){
   const u=document.getElementById('modUser').value.trim();
   const msg=document.getElementById('modMsg');
-  const accounts=loadAccounts();
-  if(!accounts[u]){ msg.textContent='Пользователь не найден.'; return; }
-  if(action==='ban') accounts[u].banned=true;
-  if(action==='mute') accounts[u].muted=true;
-  if(action==='clear'){ accounts[u].banned=false; accounts[u].muted=false; }
-  saveAccounts(accounts);
-  msg.style.color='#4ade80'; msg.textContent='Статус "'+u+'" обновлён.';
-  renderAccounts();
+  msg.style.color='#f87171';
+  try{
+    const accounts=await loadAccounts();
+    if(!accounts[u]){ msg.textContent='Пользователь не найден.'; return; }
+    if(action==='ban') accounts[u].banned=true;
+    if(action==='mute') accounts[u].muted=true;
+    if(action==='clear'){ accounts[u].banned=false; accounts[u].muted=false; }
+    await saveAccount(u, accounts[u]);
+    msg.style.color='#4ade80'; msg.textContent='Статус "'+u+'" обновлён.';
+    renderAccounts();
+  }catch(e){
+    msg.textContent='Ошибка Firebase. Попробуй ещё раз.';
+  }
 }
 
-function renderAccounts(){
-  const accounts=loadAccounts(); const el=document.getElementById('accList');
+async function renderAccounts(){
+  const accounts=await loadAccounts(); const el=document.getElementById('accList');
   el.innerHTML = Object.keys(accounts).map(u=>{
     const a=accounts[u]; let st='<span class="status ok">ок</span>';
     if(a.banned) st='<span class="status ban">бан</span>'; else if(a.muted) st='<span class="status mute">мут</span>';
